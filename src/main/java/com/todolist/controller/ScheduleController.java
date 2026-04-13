@@ -39,6 +39,12 @@ public class ScheduleController {
         return ResponseEntity.status(HttpStatus.OK).body(scheduleService.updateSchedule(scheduleId,request));
     }
 
-
+    @DeleteMapping("/schedules/{scheduleId}")
+    public ResponseEntity<Void> deleteSchedule(
+            @RequestBody DeleteScheduleRequest request,
+            @PathVariable Long scheduleId){
+        scheduleService.delete(scheduleId,request);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+    }
 
 }
