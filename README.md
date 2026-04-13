@@ -105,3 +105,6 @@
 
 - Response (204 No Content) :
 - 성공 시 바디 응답 없음
+- - -
+### ERD 구조
+<img width="791" height="231" alt="제목 없는 다이어그램 drawio (1)" src="https://github.com/user-attachments/assets/68ac6f84-6f01-4d42-80d6-087252663652" />
