@@ -1,8 +1,6 @@
 package com.todolist.service;
 
-import com.todolist.dto.CreateScheduleRequest;
-import com.todolist.dto.CreateScheduleResponse;
-import com.todolist.dto.GetScheduleResponse;
+import com.todolist.dto.*;
 import com.todolist.entity.Schedule;
 import com.todolist.repository.ScheduleRepository;
 import lombok.RequiredArgsConstructor;
@@ -23,9 +21,7 @@ public class ScheduleService {
                 request.getScheduleName(),
                 request.getScheduleContents(),
                 request.getName(),
-                request.getPassword(),
-                request.getCreatedAt(),
-                request.getModifiedAt()
+                request.getPassword()
         );
         Schedule savedSchedule = scheduleRepository.save(schedule);
 
@@ -62,7 +58,7 @@ public class ScheduleService {
     @Transactional
     public GetScheduleResponse getSchedule(Long scheduleId) {
         Schedule schedule = scheduleRepository.findById(scheduleId).orElseThrow(
-                () -> new IllegalStateException("스케쥴이 없습니다.")
+                () -> new IllegalStateException("일정이 없습니다.")
         );
         return new GetScheduleResponse(
                 schedule.getId(),
@@ -73,4 +69,28 @@ public class ScheduleService {
                 schedule.getModifiedAt()
         );
     }
+
+    @Transactional
+    public UpdateScheduleResponse updateSchedule(Long scheduleId, UpdateScheduleRequest request) {
+        Schedule schedule = scheduleRepository.findById(scheduleId).orElseThrow(
+                () -> new IllegalStateException("일정이 없습니다.")
+        );
+        if(!schedule.getPassword().equals(request.getPassword())){
+            throw new IllegalArgumentException("비밀번호가 일치하지 않습니다.");
+        }
+        schedule.update(
+                request.getScheduleName(),
+                request.getName()
+        );
+
+        return new UpdateScheduleResponse(
+                schedule.getScheduleName(),
+                schedule.getScheduleContents(),
+                schedule.getName(),
+                schedule.getCreatedAt(),
+                schedule.getModifiedAt()
+        );
+    }
+
+
 }

@@ -10,6 +10,4 @@ public class CreateScheduleRequest {
     private String scheduleContents;
     private String name;
     private String password;
-    private LocalDateTime createdAt;
-    private LocalDateTime modifiedAt;
 }

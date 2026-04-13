@@ -23,24 +23,16 @@ public class Schedule extends BaseEntity{
     private String name;
     @Column(nullable = false)
     private String password;
-    private LocalDateTime createdAt;
-    private LocalDateTime modifiedAt;
 
-    public Schedule(String scheduleName, String scheduleContents, String name, String password, LocalDateTime createdAt, LocalDateTime modifiedAt) {
+    public Schedule(String scheduleName, String scheduleContents, String name, String password) {
         this.scheduleName = scheduleName;
         this.scheduleContents = scheduleContents;
         this.name = name;
         this.password = password;
-        this.createdAt = createdAt;
-        this.modifiedAt = modifiedAt;
     }
 
-    public void update(String scheduleName, String scheduleContents, String name, String password, LocalDateTime createdAt, LocalDateTime modifiedAt){
+    public void update(String scheduleName, String name){
         this.scheduleName = scheduleName;
-        this.scheduleContents = scheduleContents;
         this.name = name;
-        this.password = password;
-        this.createdAt = createdAt;
-        this.modifiedAt = modifiedAt;
     }
 }

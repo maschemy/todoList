@@ -1,8 +1,6 @@
 package com.todolist.controller;
 
-import com.todolist.dto.CreateScheduleRequest;
-import com.todolist.dto.CreateScheduleResponse;
-import com.todolist.dto.GetScheduleResponse;
+import com.todolist.dto.*;
 import com.todolist.service.ScheduleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -32,5 +30,15 @@ public class ScheduleController {
     public ResponseEntity<GetScheduleResponse> getSchedule(@PathVariable Long scheduleId){
         return ResponseEntity.status(HttpStatus.OK).body(scheduleService.getSchedule(scheduleId));
     }
+
+    @PatchMapping("/schedules/{scheduleId}")
+    public ResponseEntity<UpdateScheduleResponse> updateSchedule(
+            @PathVariable Long scheduleId,
+            @RequestBody UpdateScheduleRequest request
+            ){
+        return ResponseEntity.status(HttpStatus.OK).body(scheduleService.updateSchedule(scheduleId,request));
+    }
+
+
 
 }
