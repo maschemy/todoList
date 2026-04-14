@@ -1,7 +1,9 @@
 package com.todolist.service;
 
 import com.todolist.dto.*;
+import com.todolist.entity.Comment;
 import com.todolist.entity.Schedule;
+import com.todolist.repository.CommentRepository;
 import com.todolist.repository.ScheduleRepository;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
@@ -14,6 +16,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ScheduleService {
     private final ScheduleRepository scheduleRepository;
+    private final CommentRepository commentRepository;
 
     @Transactional
     public CreateScheduleResponse save(CreateScheduleRequest request) {
@@ -44,6 +47,7 @@ public class ScheduleService {
         } else{
             schedules = scheduleRepository.findAll();
         }
+
         return schedules.stream()
                 .map(schedule -> new GetScheduleResponse(
                         schedule.getId(),
@@ -60,13 +64,23 @@ public class ScheduleService {
         Schedule schedule = scheduleRepository.findById(scheduleId).orElseThrow(
                 () -> new IllegalStateException("일정이 없습니다.")
         );
+
+        List<Comment> comments = commentRepository.findAllByScheduleId(scheduleId);
+        List<CommentResponse> commentResponse = comments.stream()
+                .map(comment -> new CommentResponse(
+                        comment.getId(),
+                        comment.getCommentContents(),
+                        comment.getCommentAuthor()
+                )).toList();
+
         return new GetScheduleResponse(
                 schedule.getId(),
                 schedule.getScheduleName(),
                 schedule.getScheduleContents(),
                 schedule.getName(),
                 schedule.getCreatedAt(),
-                schedule.getModifiedAt()
+                schedule.getModifiedAt(),
+                commentResponse
         );
     }
 
