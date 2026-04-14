@@ -38,7 +38,7 @@ public class ScheduleService {
         );
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public List<GetScheduleResponse> getAllSchedule(String name) {
         List<Schedule> schedules;
 
@@ -59,7 +59,7 @@ public class ScheduleService {
                 )).toList();
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public GetScheduleResponse getSchedule(Long scheduleId) {
         Schedule schedule = scheduleRepository.findById(scheduleId).orElseThrow(
                 () -> new IllegalStateException("일정이 없습니다.")
