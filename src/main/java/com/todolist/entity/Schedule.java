@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Entity
@@ -17,7 +19,7 @@ public class Schedule extends BaseEntity{
     private Long id;
     @Column(nullable = false)
     private String scheduleName;
-    @Column(nullable = false)
+    @Column(nullable = false, length = 100)
     private String scheduleContents;
     @Column(nullable = false)
     private String name;
