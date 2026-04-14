@@ -159,7 +159,7 @@
 1. 비연관 관계에서의 데이터 조립 문제
 - 문제: 일정 단건 조회 시 해당 일정에 속한 댓글 목록을 함께 보여줘야 하지만, 객체 참조 연관관계가 없어 한 번의 조회로 데이터를 가져올 수 없음.
 
-= 원인: JPA의 @ManyToOne 등을 사용하지 않고 Long 타입의 ID값만 저장하는 방식을 택했기 때문에 객체 간의 직접적인 연결 고리가 없음.
+- 원인: JPA의 @ManyToOne 등을 사용하지 않고 Long 타입의 ID값만 저장하는 방식을 택했기 때문에 객체 간의 직접적인 연결 고리가 없음.
 
 - 해결: ScheduleService에서 ScheduleRepository로 일정 정보를 먼저 조회한 뒤, CommentRepository에서 findAllByScheduleId 메서드를 추가로 호출하여 데이터를 수동으로 조립(Mapping)하여 해결함.
 
